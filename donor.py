@@ -1,2 +1,8 @@
 def validate_donor(name, age):
-    return bool(name.strip()) and isinstance(age, int) and age > 0
+    if not name or not name.strip():
+        return False
+
+    if not isinstance(age, int) or age <= 0:
+        return False
+
+    return True
